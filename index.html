@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Site with Notifications</title>
+    <style>
+        /* General Reset & Background (Same as before) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+
+        /* Glass Card */
+        .card {
+            width: 400px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: #0f0c29;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+
+        /* --- NOTIFICATION SYSTEM CSS --- */
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .notification {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 25px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 5px solid #00f2fe;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease forwards, fadeOut 0.5s 2.5s ease forwards;
+            min-width: 250px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="notification-container"></div>
+
+    <div class="card">
+        <h1>Echo System</h1>
+        <p>Click below to broadcast a notification to this session.</p>
+        <button class="btn" onclick="sendNotification()">Broadcast Now</button>
+    </div>
+
+    <script>
+        function sendNotification() {
+            const container = document.getElementById('notification-container');
+            
+            // Create the notification element
+            const toast = document.createElement('div');
+            toast.className = 'notification';
+            toast.innerText = "🚀 Global Alert: System Update Complete!";
+
+            // Add to container
+            container.appendChild(toast);
+
+            // Remove from DOM after animation finishes (3 seconds)
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
